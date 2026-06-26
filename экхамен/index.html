@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хибины зовут!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="container">
+    <div class="logo">Хибины зовут!</div>
+    <input type="checkbox" id="burger" class="burger-toggle">
+    <label for="burger" class="burger-label">☰</label>
+    <nav class="menu">
+        <a href="#about">О нас</a>
+        <a href="#tours">Экскурсии</a>
+        <a href="#search">Поиск</a>
+        <a href="registration.html">Регистрация</a>
+        <a href="account.html">Личный кабинет</a>
+        <a href="#footer">Контакты</a>
+        <a href="index-dark.html">Темная</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Слайдер -->
+    <section>
+        <h2>Популярные экскурсии</h2>
+        <div class="slider-wrap">
+            <div class="slide">
+                <img src="../media/images/slide1.jpg" alt="Кировск">
+                <h3>Кировск</h3>
+                <p>Горы и свежий воздух</p>
+                <div class="rating">4.5 / 5</div>
+                <a href="excursion.html" class="button">Подробнее</a>
+            </div>
+            <div class="slide">
+                <img src="../media/images/slide2.jpg" alt="Имандра">
+                <h3>Имандра</h3>
+                <p>Чистейшее озеро</p>
+                <div class="rating">5 / 5</div>
+                <a href="excursion.html" class="button">Подробнее</a>
+            </div>
+            <div class="slide">
+                <img src="../media/images/slide3.jpg" alt="Водопады">
+                <h3>Водопады</h3>
+                <p>Мощь природы</p>
+                <div class="rating">4.2 / 5</div>
+                <a href="excursion.html" class="button">Подробнее</a>
+            </div>
+        </div>
+        <div class="arrows"><span>&lt;</span><span>&gt;</span></div>
+    </section>
+
+    <!-- Авторизация -->
+    <section>
+        <h3>Вход в личный кабинет</h3>
+        <form class="auth-form">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Пароль" required>
+            <button class="button">Войти</button>
+            <a href="#">Забыли пароль?</a>
+        </form>
+    </section>
+
+    <!-- О нас -->
+    <section id="about">
+        <h2>Горные вершины – семейные приключения</h2>
+        <p>[Вставьте сюда текст из файла about.txt]</p>
+        <img src="../media/images/about.jpg" alt="О нас" style="width:100%; max-width:500px; border-radius:24px; box-shadow:10px 10px 30px rgba(0,0,0,0.15); border:4px solid #2a7de1;">
+        <video controls src="../media/video/hello.mp4" style="width:100%; max-width:500px; margin-top:20px; border-radius:16px;"></video>
+    </section>
+
+    <!-- Наши экскурсии (5 карточек) -->
+    <section id="tours">
+        <h2>Наши экскурсии</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="../media/images/tour1.jpg" alt="Экскурсия 1">
+                <h3>Название 1</h3>
+                <p>3 часа · 10 мест</p>
+                <div class="rating">3.5 / 5</div>
+                <a href="account.html" class="button">Записаться</a>
+            </div>
+            <div class="card">
+                <img src="../media/images/tour2.jpg" alt="Экскурсия 2">
+                <h3>Название 2</h3>
+                <p>4 часа · 5 мест</p>
+                <div class="rating">4.2 / 5</div>
+                <a href="account.html" class="button">Записаться</a>
+            </div>
+            <div class="card">
+                <img src="../media/images/tour3.jpg" alt="Экскурсия 3">
+                <h3>Название 3</h3>
+                <p>2 часа · 15 мест</p>
+                <div class="rating">5 / 5</div>
+                <a href="account.html" class="button">Записаться</a>
+            </div>
+            <div class="card">
+                <img src="../media/images/tour4.jpg" alt="Экскурсия 4">
+                <h3>Название 4</h3>
+                <p>5 часов · 8 мест</p>
+                <div class="rating">3.8 / 5</div>
+                <a href="account.html" class="button">Записаться</a>
+            </div>
+            <div class="card">
+                <img src="../media/images/tour5.jpg" alt="Экскурсия 5">
+                <h3>Название 5</h3>
+                <p>1 час · 20 мест</p>
+                <div class="rating">4.0 / 5</div>
+                <a href="account.html" class="button">Записаться</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поиск -->
+    <section id="search">
+        <h3>Быстрый поиск</h3>
+        <div class="search-wrap">
+            <input list="hints" placeholder="Введите название...">
+            <datalist id="hints">
+                <option value="Кировск">
+                <option value="Имандра">
+                <option value="Водопады">
+            </datalist>
+            <button class="button">Поиск</button>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section>
+        <h3>Отзывы клиентов</h3>
+        <div class="review-set">
+            <div class="review">
+                <img src="../media/images/avatar1.jpg" alt="Иван">
+                <div class="name">Иван Иванов</div>
+                <div class="date">01.06.2024</div>
+                <div class="text">Всё супер, рекомендую!</div>
+                <a href="excursion.html" class="button">К экскурсии</a>
+            </div>
+            <div class="review">
+                <img src="../media/images/avatar2.jpg" alt="Петр">
+                <div class="name">Петр Петров</div>
+                <div class="date">02.06.2024</div>
+                <div class="text">Незабываемые впечатления!</div>
+                <a href="excursion.html" class="button">К экскурсии</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подписка -->
+    <section style="background:#eef2f7;">
+        <h3>Подпишись на новости</h3>
+        <input type="email" placeholder="Ваш Email" style="padding:10px 18px; border-radius:40px; border:2px solid #dce1e8; width:260px;">
+        <input type="checkbox"> Согласен на обработку данных
+        <button class="button">Подписаться</button>
+    </section>
+
+</main>
+
+<!-- Подвал -->
+<footer id="footer">
+    <div class="container footer-wrap">
+        <div>
+            <p>Телефон: <a href="tel:+73531234567">+7 (353) 123-45-67</a></p>
+            <p>Email: <a href="mailto:info@moscow.ru">info@moscow.ru</a></p>
+        </div>
+        <div>
+            <a href="index.html">Главная</a> |
+            <a href="registration.html">Регистрация</a> |
+            <a href="account.html">Личный кабинет</a> |
+            <a href="#about">О нас</a> |
+            <a href="#search">Поиск</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
