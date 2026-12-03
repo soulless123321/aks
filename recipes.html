@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецепты | Админ-панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Сайдбард панели -->
+    <div class="sidebar">
+        <div class="logo">Chef Admin</div>
+        <ul>
+            <li><a href="recipes.html" class="active">Рецепты</a></li>
+            <li><a href="ingredients.html">Ингредиенты</a></li>
+            <li><a href="categories.html">Категории</a></li>
+            <li><a href="orders.html">Заказы</a></li>
+        </ul>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Управление рецептами</h1>
+            <a href="recipe-form.html" class="btn btn-success">+ Создать рецепт</a>
+        </div>
+
+        <!-- Секция фильтрации и сортировки -->
+        <form class="filters-section">
+            <div class="form-group">
+                <label>Сложность</label>
+                <select class="form-control">
+                    <option value="">Все</option>
+                    <option value="easy">Легко</option>
+                    <option value="medium">Средне</option>
+                    <option value="hard">Сложно</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Время приготовления</label>
+                <select class="form-control">
+                    <option value="">Все</option>
+                    <option value="1">До 15 минут</option>
+                    <option value="2">60-120 минут</option>
+                    <option value="3">Свыше 120 минут</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Категория</label>
+                <select class="form-control">
+                    <option value="">Все</option>
+                    <option value="1">Супы</option>
+                    <option value="2">Десерты</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Стоимость</label>
+                <select class="form-control">
+                    <option value="">Все</option>
+                    <option value="free">0 (Без ограничений)</option>
+                    <option value="paid">Платные</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Сортировка</label>
+                <select class="form-control">
+                    <option value="new_desc" selected>По новизне 🔽</option>
+                    <option value="new_asc">По новизне 🔼</option>
+                    <option value="time_asc">По времени 🔼</option>
+                    <option value="time_desc">По времени 🔽</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-secondary">Применить</button>
+        </form>
+
+        <!-- Таблица рецептов -->
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Превью</th>
+                        <th>Название</th>
+                        <th>Сложность</th>
+                        <th>Время</th>
+                        <th>Стоимость</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Обычная запись -->
+                    <tr>
+                        <td>
+                            <div class="image-preview-item"><img src="thumb1.webp" alt="Превью"></div>
+                        </td>
+                        <td><strong>Борщ Домашний</strong></td>
+                        <td>Средне</td>
+                        <td>1 час 20 минут</td> <!-- Формат вывода из ТЗ (80 мин) -->
+                        <td>—</td>
+                        <td>
+                            <a href="recipe-form.html" class="btn btn-warning" style="padding: 5px 10px;">Ред.</a>
+                            <button class="btn btn-danger" style="padding: 5px 10px;">Удалить</button>
+                        </td>
+                    </tr>
+                    <!-- Удаленная запись (с возможностью восстановления/удаления навсегда) -->
+                    <tr class="row-deleted">
+                        <td>
+                            <div class="image-preview-item"><img src="thumb2.webp" alt="Превью"></div>
+                        </td>
+                        <td><strong>Шоколадный Фондан</strong> <span class="badge-deleted">Удален</span></td>
+                        <td>Сложно</td>
+                        <td>25 минут</td>
+                        <td>150.00</td>
+                        <td>
+                            <button class="btn btn-success" style="padding: 5px 10px;">Восстановить</button>
+                            <button class="btn btn-danger" style="padding: 5px 10px;">Удалить навсегда</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Пагинация (по 5 элементов) -->
+        <div class="pagination">
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+        </div>
+    </div>
+
+</body>
+</html>

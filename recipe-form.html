@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование рецепта | Админ-панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Chef Admin</div>
+        <ul>
+            <li><a href="recipes.html" class="active">Рецепты</a></li>
+            <li><a href="ingredients.html">Ингредиенты</a></li>
+            <li><a href="categories.html">Категории</a></li>
+            <li><a href="orders.html">Заказы</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Добавление / Редактирование рецепта</h1>
+            <a href="recipes.html" class="btn btn-secondary">Назад к списку</a>
+        </div>
+
+        <form action="recipes.html" method="POST" enctype="multipart/form-data" style="background:#fff; padding:30px; border-radius:8px;">
+            
+            <div class="form-group">
+                <label for="recipe_name">Название рецепта * (макс. 20 символов)</label>
+                <input type="text" id="recipe_name" class="form-control" maxlength="20" required value="Борщ Домашний">
+            </div>
+
+            <div class="form-group">
+                <label for="recipe_desc">Описание рецепта * (от 50 до 250 символов)</label>
+                <textarea id="recipe_desc" class="form-control" rows="4" minlength="50" maxlength="250" required>Классический рецепт наваристого борща с говядиной и свежей свеклой. Идеальное блюдо для семейного обеда.</textarea>
+            </div>
+
+            <div class="form-row" style="display:flex; gap:20px;">
+                <div class="form-group" style="flex:1;">
+                    <label for="recipe_time">Время приготовления * (в минутах)</label>
+                    <input type="number" id="recipe_time" class="form-control" required value="80">
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label for="recipe_difficulty">Сложность *</label>
+                    <select id="recipe_difficulty" class="form-control" required>
+                        <option value="easy">Легко</option>
+                        <option value="medium" selected>Средне</option>
+                        <option value="hard">Сложно</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row" style="display:flex; gap:20px;">
+                <div class="form-group" style="flex:1;">
+                    <label for="recipe_category">Категория рецепта *</label>
+                    <select id="recipe_category" class="form-control" required>
+                        <option value="1" selected>Супы</option>
+                        <option value="2">Десерты</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label for="recipe_price">Цена уникального рецепта (формат хх.хх, от 100.00)</label>
+                    <input type="number" id="recipe_price" class="form-control" min="100" step="0.01" placeholder="0.00">
+                </div>
+            </div>
+
+            <!-- Фотографии рецепта -->
+            <div class="form-group">
+                <label>Фотографии рецепта * (От 1 до 5 файлов, до 2Мб, от 500px, форматы: jpg, jpeg, png, webp)</label>
+                <input type="file" class="form-control" multiple accept=".jpg,.jpeg,.png,.webp">
+                
+                <!-- Существующие фото с выбором картинки по умолчанию и поштучным удалением -->
+                <div class="image-preview-container">
+                    <div class="image-preview-item">
+                        <img src="photo1.jpg" alt="Рецепт">
+                        <button type="button" class="remove-img-btn" title="Удалить фото">×</button>
+                        <label style="font-size:10px; display:block; text-align:center;"><input type="radio" name="default_img" checked> Главная</label>
+                    </div>
+                    <div class="image-preview-item">
+                        <img src="photo2.jpg" alt="Рецепт">
+                        <button type="button" class="remove-img-btn" title="Удалить фото">×</button>
+                        <label style="font-size:10px; display:block; text-align:center;"><input type="radio" name="default_img"> Главная</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управление ингредиентами (Связи) -->
+            <div class="form-group" style="border-top: 1px solid #eee; padding-top:20px;">
+                <label>Ингредиенты рецепта * (минимум 1)</label>
+                <div class="dynamic-row">
+                    <select class="form-control" style="flex: 2;">
+                        <option value="1">Картофель</option>
+                        <option value="2">Говядина</option>
+                    </select>
+                    <input type="text" class="form-control" placeholder="Количество (например: 500)" style="flex: 1;">
+                    <span style="font-size: 14px; color:#7f8c8d; min-width:40px;">кг</span>
+                    <button type="button" class="btn btn-danger">×</button>
+                </div>
+                <button type="button" class="btn btn-secondary" style="padding:5px 10px; font-size:12px;">+ Добавить ингредиент</button>
+            </div>
+
+            <!-- Управление шагами -->
+            <div class="form-group" style="border-top: 1px solid #eee; padding-top:20px;">
+                <label>Шаги выполнения * (минимум 1 шаг)</label>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 4px; margin-bottom: 10px;">
+                    <div class="dynamic-row">
+                        <input type="text" class="form-control" placeholder="Название шага (макс. 40 симв.)" maxlength="40" required value="Подготовка бульона">
+                        <button type="button" class="btn btn-danger">×</button>
+                    </div>
+                    <textarea class="form-control" placeholder="Описание шага (макс. 255 симв.)" maxlength="255" required style="margin-bottom: 10px;">Нарежьте мясо кубиками, залейте холодной водой и поставьте вариться на умеренный огонь.</textarea>
+                    <label style="font-size: 12px; font-weight:600;">Фото шага * (до 2Мб, форматы: jpg, jpeg, png, webp)</label>
+                    <input type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                </div>
+                <button type="button" class="btn btn-secondary" style="padding:5px 10px; font-size:12px;">+ Добавить шаг</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:20px;">Сохранить рецепт</button>
+        </form>
+    </div>
+
+</body>
+</html>
